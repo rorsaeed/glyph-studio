@@ -7,7 +7,7 @@ export function canvas(w = 1, h = 1) {
 }
 async function vision() {
   const m = await import("@mediapipe/tasks-vision")
-  return { m, files: await m.FilesetResolver.forVisionTasks("/wasm") }
+  return { m, files: await m.FilesetResolver.forVisionTasks(import.meta.env.BASE_URL + "wasm") }
 }
 let detector: import("@mediapipe/tasks-vision").FaceDetector | undefined,
   segmenter: import("@mediapipe/tasks-vision").ImageSegmenter | undefined
@@ -34,7 +34,7 @@ export async function suggest(i: HTMLImageElement) {
     if (!detector) {
       const { m, files } = await vision()
       detector = await m.FaceDetector.createFromOptions(files, {
-        baseOptions: { modelAssetPath: "/face.tflite" },
+        baseOptions: { modelAssetPath: import.meta.env.BASE_URL + "face.tflite" },
         minDetectionConfidence: 0.4,
       })
     }
@@ -64,7 +64,7 @@ async function portrait(img: HTMLImageElement) {
   if (!segmenter) {
     const { m, files } = await vision()
     segmenter = await m.ImageSegmenter.createFromOptions(files, {
-      baseOptions: { modelAssetPath: "/selfie.tflite" },
+      baseOptions: { modelAssetPath: import.meta.env.BASE_URL + "selfie.tflite" },
       outputConfidenceMasks: true,
     })
   }

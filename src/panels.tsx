@@ -39,6 +39,7 @@ import {
 } from "./controls"
 import {
   defaults,
+  imageUrl,
   style,
   sets,
   tone,
@@ -269,7 +270,7 @@ function ImagePanel() {
     <>
       <Section>
         <button className="imageDrop" onClick={() => chooseFile(images, upload)}>
-          <img src={s.src} />
+          <img src={imageUrl(s.src)} />
           <span>
             <Upload />
             Upload image

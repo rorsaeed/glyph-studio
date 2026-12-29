@@ -324,10 +324,13 @@ export const dataUrl = (file: Blob) =>
     r.onerror = reject
     r.readAsDataURL(file)
   })
+// Keep the sample's saved path independent of the site where the project is opened.
+export const imageUrl = (src: string) =>
+  src === defaults.src ? import.meta.env.BASE_URL + src.slice(1) : src
 export async function loadImage(src: string) {
   if (!src.startsWith("data:image/") && src !== defaults.src) throw Error("Invalid local image")
   const i = new Image()
-  i.src = src
+  i.src = imageUrl(src)
   await i.decode()
   return i
 }

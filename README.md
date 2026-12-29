@@ -1,5 +1,7 @@
 # Glyph Studio
 
+[Open Glyph Studio in your browser](https://rorsaeed.github.io/glyph-studio/)
+
 A local React and TypeScript editor for turning photographs and illustrations into animated glyphs. It opens on a completed portrait. Press Play to watch the 20-second Numeric Reveal from the beginning.
 
 ## Run

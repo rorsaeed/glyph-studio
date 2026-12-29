@@ -411,7 +411,7 @@ function App() {
       >
         <header>
           <div className="brand">
-            <img src="/glyph.svg" />
+            <img src={import.meta.env.BASE_URL + "glyph.svg"} />
             Glyph Studio
           </div>
           <hr />
