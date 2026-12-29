@@ -1,60 +1,133 @@
-# Glyph Studio
+<h1 align="center">
+  <img src="public/glyph.svg" width="34" height="34" alt=""> Glyph Studio
+</h1>
 
-[Open Glyph Studio in your browser](https://rorsaeed.github.io/glyph-studio/)
+<p align="center">
+  Turn a photo into a moving portrait made of letters, numbers, or your own words.
+</p>
 
-A local React and TypeScript editor for turning photographs and illustrations into animated glyphs. It opens on a completed portrait. Press Play to watch the 20-second Numeric Reveal from the beginning.
+<p align="center">
+  <strong><a href="https://rorsaeed.github.io/glyph-studio/">Open the live demo ↗</a></strong>
+  &nbsp; · &nbsp; <a href="#preset-gallery">Preset gallery</a>
+  &nbsp; · &nbsp; <a href="#run-locally">Run locally</a>
+  &nbsp; · &nbsp; <a href="docs/README.ar.md" lang="ar">العربية</a>
+</p>
 
-## Run
+[![Glyph Studio comparing the original portrait on the left with a portrait drawn in digits on the right. The character controls and animation timeline surround the canvas.](docs/images/editor.png)](https://rorsaeed.github.io/glyph-studio/)
 
-Use Node.js 24 and npm. From the project folder run
+**Try it with the sample portrait.** Press **Play** to watch the 20-second *Numeric Reveal*. Pause and select **Compare original**, then move the pointer across the canvas to see how the digits follow the light and shadow in the photograph.
+
+Glyph Studio runs in your browser. Image processing, face detection, and video encoding happen on your device. You can start without an account or API key.
+
+## Preset gallery
+
+Open **Presets** and choose any of these four styles. Each example uses the same sample portrait. Select an image to inspect the individual characters.
+
+| **Matrix Code** | **Golden Numbers** |
+| :---: | :---: |
+| [![Green Japanese characters arranged in a grid](docs/images/matrix-code.webp)](docs/images/matrix-code.webp) | [![Glowing gold digits tracing the face and hair](docs/images/golden-numbers.webp)](docs/images/golden-numbers.webp) |
+| **Neon Dreams** | **Digital Identity** |
+| [![Geometric symbols in magenta and cyan](docs/images/neon-dreams.webp)](docs/images/neon-dreams.webp) | [![Cyan letters and numbers on deep blue](docs/images/digital-identity.webp)](docs/images/digital-identity.webp) |
+
+## Make your own portrait
+
+1. **Choose an image.** Drop a JPG, PNG, WebP, or AVIF onto the canvas, paste it, or select **Upload image**. In **Image**, crop the composition or choose **Background → Isolate portrait**.
+2. **Choose the text.** In **Characters**, set **Character source** to **Custom Words** and type a short phrase. For connected scripts such as Arabic, use **Complete Words** and a matching font such as **Noto Naskh Arabic**.
+3. **Shape the details.** Adjust **Density** and **Spacing** to separate overlapping words. Use **Magnify** to check the lettering, then choose a palette in **Colors**.
+4. **Animate the result.** Pick one of 18 motion presets in **Animation**. Use **Focus** to select a point on the canvas, or add camera keyframes with the diamond on the timeline.
+5. **Keep an editable copy.** **Save project** downloads a `.glyph.json` file and saves a copy in this browser when storage is available. **Export** creates a finished image or video.
+
+> **Sharing a project?** Project files can contain your images, audio, and uploaded fonts. To share just the look, export a preset from **Presets**. Anyone using a custom font will need their own copy.
+
+<details>
+<summary><strong>Editing tips and playback controls</strong></summary>
+
+- **Image** starts a new composition when you upload a file. Undo restores the previous one. **Smart auto** suggests settings based on the image. Edge removal works best against a flat background.
+- **Characters** treats each line in **Repeated Phrases** as one unit. Frequencies are relative weights. A weight of zero excludes a unit. Font sizes scale from a 1536-pixel working space.
+- **Distribution** offers seven placement algorithms. Try **Uniform Grid** for aligned columns or **Flow Field** for curves. Double-click a slider to reset it.
+- **Canvas** supports drag to pan, scroll or pinch to zoom, and double-click to fit. These view controls stay out of exports. Use **Camera** for a zoom that appears in the video.
+- **Camera** keyframes capture absolute values. To retime a keyframe, delete it and add it at the new position. Without keyframes, the default reveal holds from 4 to 7 seconds before zooming.
+- **Animation** can morph through several images in the order you add them. **Interactive Repulsion** responds to the pointer during editing. Exports omit pointer gestures.
+- **Audio** lets you trim a track, fade it in or out, and drive motion with frequency bands. Mute and volume settings carry through to the soundtrack.
+- **Playback speed** affects the preview only. Seamless ping-pong also changes the exported motion. Changing duration or frame rate in **Export** updates the project.
+- **Local projects** are stored in IndexedDB by name. Rename a project from the title menu before saving to keep both versions.
+
+| Action | Shortcut |
+| --- | --- |
+| Play or pause | `Space` |
+| Step one frame | `←` or `→` |
+| Undo / redo | `Ctrl/Cmd + Z` / `Ctrl/Cmd + Shift + Z` |
+| Save / open | `Ctrl/Cmd + S` / `Ctrl/Cmd + O` |
+| Exit preview | `Esc` |
+
+</details>
+
+## Export formats
+
+| Output | Formats | What to know |
+| --- | --- | --- |
+| Still image | PNG, JPEG, WebP | Choose the completed artwork or the current frame with camera zoom. PNG and WebP support transparency. PNG and JPEG offer 300 DPI metadata. |
+| Vector | SVG | Keep editable text or convert glyphs to paths. Outlines depend on font support. Glow and lens blur are omitted. |
+| Video | MP4, MOV, WebM | MP4 and MOV use H.264. WebM uses VP9 and can preserve transparency with a compatible encoder. |
+| Animation | GIF, ZIP of PNG frames | Both work without WebCodecs. GIF is silent. PNG sequences stop at 1.5 GB. |
+
+Use a recent Chrome or Edge for WebGL 2 and WebCodecs. Available encoders depend on the browser and hardware. Keep the tab open until the download finishes.
+
+<details>
+<summary><strong>Resolution, quality, and troubleshooting</strong></summary>
+
+- Resolution presets set the long edge. The 3∶2 sample at 4K produces 3840 × 2560. Choose a 16∶9 crop in **Image** for 3840 × 2160. Video dimensions must be even.
+- The 2× option renders four samples per pixel in tiles. The final bitmap still needs enough memory for the full image. If an export fails, try a lower resolution or a shorter clip.
+- SVG text needs compatible fonts on the viewing device. For fallback characters, variable fonts, or color emoji, check the result before sharing. A raster export preserves the rendered appearance.
+- GIF frame delays use hundredths of a second. Video file size estimates depend on the selected bitrate.
+
+</details>
+
+## Run locally
+
+Use **Node.js 24**, npm, and Git.
 
 ```sh
+git clone https://github.com/rorsaeed/glyph-studio.git
+cd glyph-studio
 npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. For a production bundle run `npm run build` and serve `dist/` from the root of an HTTPS site. `npm run preview` serves the bundle locally for testing. A file URL cannot load the module worker, font files or vision runtime.
+Open the localhost URL printed by Vite. To test a production build, run `npm run build` followed by `npm run preview`. Serve `dist/` over HTTPS or localhost so the worker, fonts, and WebAssembly runtime can load.
 
-Use current Chrome or Edge on localhost or HTTPS for WebGL2 and WebCodecs. The editor requires no API key, account or upload service. Fonts, the sample photograph, vision models and WebAssembly runtime are served from this project. The page restricts network connections to its own origin and local data and blob URLs.
+The [GitHub Pages workflow](.github/workflows/pages.yml) builds with the repository name as the Vite base path and deploys `dist/` on pushes to `main`.
 
-## Create artwork
+<details>
+<summary><strong>Browser tests and export verification</strong></summary>
 
-1. Click **Upload image**, drop a file, or paste an image. Uploading starts a fresh composition with the Original style. Undo restores your previous composition. Use **Image** for cropping, rotation, mirroring, optional isolation, selective detail painting and Smart auto. Edge removal works best on flat backgrounds. Portrait isolation uses a local person segmentation model.
-2. Choose **Characters** or **Presets**. The green text field accepts edits. Each line in Repeated Phrases is a separate unit. Complete Words keeps connected letters together. Frequency values are relative weights. Setting a weight to zero excludes that unit. If text overlaps, lower density or increase spacing. Font size is expressed in a 1536-pixel working space and scales with output.
-3. Open **Colors** for Original Colors, monochrome styles or palettes. Try **Effects** for glow or brightness-based parallax. Double-click a slider to restore its initial value.
-4. Drag to pan, scroll or pinch to zoom, and double-click to fit. The lens magnifies individual glyphs. Compare reveals the prepared source under a movable split. These viewing controls never enter the export. Select Focus and click the image to set the animation target. Face detection suggests an eye when a face is detected and otherwise uses the center.
-5. Scrub the timeline or use **Animation** and **Camera**. The frame arrows step by the project frame rate. The timeline speed menu changes preview speed only. Camera keyframes use absolute camera, motion, opacity and monochrome ink values. Set them in Camera or use the diamond button to capture the current values. Select a diamond to edit its time position by deleting and re-adding it. With no keys the automatic reveal holds from 4 to 7 seconds before zooming. Loop repeats playback. Seamless ping-pong also changes the exported motion.
-6. For a morph, select Morph Between Images, then add destination images in order. Interactive Repulsion responds to the pointer in the workspace. Pointer gestures are live interactions and are not recorded. Upload audio in **Audio** for a waveform, trim, fades and band-based effects. The volume, trim, audio-reactive controls and mute state apply to the exported soundtrack and motion.
-7. Use **Save project** to download a portable `.glyph.json` and keep a copy in IndexedDB under the current name. Rename projects from the title menu. A later local save under the same name replaces the local entry. Files contain embedded user media, including uploaded fonts and audio. Treat them as private. Preset JSON stores styling separately. Keep any custom font file available when transferring presets.
+Install Google Chrome and start the development server on port 5173. In another terminal, run these checks in order. The motion tests reuse an image produced by the first suite.
 
-## Export
+```sh
+npm test
+npm run test:motion
+```
 
-- Image exports use the completed artwork or the current timeline frame. Camera zoom is included in the current frame. PNG and JPEG support optional 300 DPI metadata. PNG and WebP support transparency. Anti-aliasing is built into the renderer. The 2× option renders four samples per output pixel in tiles. The final bitmap still needs memory for the full image.
-- SVG can use text or font outlines. Text needs compatible installed fonts at viewing time. Outlines use the bundled font subset or your uploaded font when the parser can read it. Unsupported characters, fallback fonts, color emoji and variable fonts may require text or raster export. Vector output omits raster glow and lens blur. Check font permissions before sharing.
-- MP4 and MOV use H.264. WebM uses VP9 and supports alpha when the encoder permits. Encoding depends on the browser, hardware and frame size. The app checks support when settings change. A silent GIF or zipped PNG sequence is available without WebCodecs. GIF delays are quantized to hundredths of a second. Sequences stop at 1.5 GB. The bitrate-based file size estimate is approximate.
-- Resolution presets set the long edge while preserving the chosen ratio. For example, Original at 4K with the 3:2 sample produces 3840 × 2560. Select 16:9 for 3840 × 2160. A different aspect ratio crops around the center. Video dimensions must be even. Set the desired crop in Image first to preview the framing. Duration and frame rate in Export update the project.
-- All encoding runs locally, frame by frame, independent of the live playback rate. Leave the tab open. Very large jobs need substantial RAM and a capable encoder. Try a lower resolution or shorter clip if the browser rejects a configuration. No server-side or FFmpeg video fallback is bundled.
+Set `STUDIO_URL` for a different development server. Optionally set `SAMPLES` to a scikit-image data folder containing `chelsea.png`, `rocket.jpg`, and `astronaut.png`.
 
-## Shortcuts
+For the full reveal, serve a production build on port 4173 with `npm run preview`, then run `npm run test:reveal` in another terminal. Screenshots and downloads go to `tests/results/`.
 
-| Action | Shortcut |
+With Pillow installed and `ffprobe` on your PATH, run `python tests/verify.py` to check image dimensions, SVG outlines, PNG frame counts, and video timing.
+
+</details>
+
+<details>
+<summary><strong>Rendering pipeline and credits</strong></summary>
+
+The editor uses React and TypeScript. The preview and export share the same scene and motion calculations.
+
+| Stage | Implementation |
 | --- | --- |
-| Play or pause | Space |
-| Step one frame | Left or right arrow |
-| Undo or redo | Ctrl/Cmd + Z or Shift + Z |
-| Save or open | Ctrl/Cmd + S or O |
-| Exit preview | Escape |
+| Prepare | [vision.ts](src/vision.ts) processes the source image. [atlas.ts](src/atlas.ts) uses browser text shaping to draw up to 512 distinct text units, subject to available space. |
+| Place | [sample.worker.ts](src/sample.worker.ts) runs the [sampler](src/sample.ts) off the main thread and places up to 320,000 glyphs based on image detail. |
+| Animate | [motion.ts](src/motion.ts) evaluates particles and camera keyframes. [renderer.ts](src/renderer.ts) draws them with WebGL 2 or a slower Canvas 2D fallback. |
+| Export | [output.ts](src/output.ts) renders each frame or tile. [audio.ts](src/audio.ts) handles decoding and mixing. Mediabunny combines the audio and video streams. |
 
-## Architecture
+The sample portrait was generated for Glyph Studio. Fontsource supplies the fonts. MediaPipe runs the bundled BlazeFace short-range and selfie segmentation models locally. See the [third-party notices](public/licenses/).
 
-- `vision.ts` prepares the reference pixels and builds a luminance histogram. `atlas.ts` uses browser text shaping and rasterizes high-resolution glyph cells. `sample.worker.ts` and `sample.ts` generate seeded glyph placements and weights from local image structure. The prepared source is only drawn into the explicit comparison view.
-- `motion.ts` evaluates particles, camera transforms, easing and keyframes at a supplied timestamp. `renderer.ts` draws premultiplied instanced quads in WebGL2. Its Canvas 2D fallback is slower and approximates soft effects. The preview adjusts resolution under load. The sampler caps output at 320,000 particles and the atlas accepts up to 512 distinct text units, subject to available space.
-- `output.ts` shares the scene and motion evaluator with the editor. It renders each tile or movie frame from the glyphs. Mediabunny muxes timestamped video and audio. `audio.ts` handles Web Audio decoding, frequency analysis and offline mixing.
-- The sample portrait was generated for this project. Fonts are supplied by Fontsource. MediaPipe Face Detector and Selfie Segmenter use local copies of the BlazeFace short-range and selfie segmentation models. Font and MediaPipe notices are in `public/licenses/`.
-
-## Verification
-
-The browser checks use Playwright with installed Google Chrome. Start the development server on port 5173, then run `npm test` and `npm run test:motion`. Set `STUDIO_URL` to target another local server. Optional `SAMPLES` points to a scikit-image data folder containing chelsea.png, rocket.jpg and astronaut.png.
-
-For the full reference-timing check, run a production preview on port 4173, then `npm run test:reveal`. The tests write downloads and screenshots to `tests/results/`. Run `python tests/verify.py` with Pillow installed and ffprobe on PATH to reopen images, count vector instances, check ZIP frames, and decode video streams for timing and dimensions. Tests cover representative cases on Chrome. Codec availability, font fallback, mobile memory limits and GPU performance vary by device.
-
+</details>
