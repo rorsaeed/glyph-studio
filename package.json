@@ -1,0 +1,51 @@
+{
+  "name": "glyph-studio",
+  "version": "1.0.0",
+  "description": "Local typographic artwork and animation studio",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "node tests/check.mjs",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test:motion": "node tests/advanced.mjs",
+    "test:reveal": "node tests/reveal.mjs",
+    "format": "prettier --write src tests/*.mjs index.html tsconfig.json"
+  },
+  "keywords": [],
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource/ibm-plex-mono": "^6.0.1",
+    "@fontsource/jetbrains-mono": "^6.0.1",
+    "@fontsource/noto-naskh-arabic": "^6.0.0",
+    "@fontsource/noto-sans-arabic": "^6.0.0",
+    "@fontsource/noto-sans-jp": "^6.0.0",
+    "@fontsource/playfair-display": "^6.0.1",
+    "@fontsource/roboto-mono": "^6.0.1",
+    "@fontsource/source-code-pro": "^6.0.2",
+    "@fontsource/space-mono": "^6.0.1",
+    "@mediabunny/aac-encoder": "^1.66.8",
+    "@mediapipe/tasks-vision": "^1.5.0",
+    "fflate": "^0.8.4",
+    "fontkit": "^3.1.1",
+    "gifenc": "^1.0.3",
+    "idb-keyval": "^6.3.0",
+    "lucide-react": "^1.96.0",
+    "mediabunny": "^1.66.8",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  },
+  "private": true
+}

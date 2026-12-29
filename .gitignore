@@ -1,0 +1,8 @@
+node_modules/
+dist/
+deliverables/
+tests/results/
+tests/*.png
+*.log
+*.tsbuildinfo
+.DS_Store
