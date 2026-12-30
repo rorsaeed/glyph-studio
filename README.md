@@ -128,6 +128,10 @@ The editor uses React and TypeScript. The preview and export share the same scen
 | Animate | [motion.ts](src/motion.ts) evaluates particles and camera keyframes. [renderer.ts](src/renderer.ts) draws them with WebGL 2 or a slower Canvas 2D fallback. |
 | Export | [output.ts](src/output.ts) renders each frame or tile. [audio.ts](src/audio.ts) handles decoding and mixing. Mediabunny combines the audio and video streams. |
 
-The sample portrait was generated for Glyph Studio. Fontsource supplies the fonts. MediaPipe runs the bundled BlazeFace short-range and selfie segmentation models locally. See the [third-party notices](public/licenses/).
+The sample portrait was generated for Glyph Studio. Fontsource supplies the fonts. MediaPipe runs the bundled BlazeFace short-range and selfie segmentation models locally.
 
 </details>
+
+## License
+
+Glyph Studio’s source code is available under the [MIT License](LICENSE.txt). Third-party libraries, fonts, and models retain their own licenses. See the [font and MediaPipe notices](public/licenses/).

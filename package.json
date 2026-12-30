@@ -2,6 +2,7 @@
   "name": "glyph-studio",
   "version": "1.0.0",
   "description": "Local typographic artwork and animation studio",
+  "license": "MIT",
   "directories": {
     "test": "tests"
   },
